@@ -4,6 +4,10 @@ All notable changes per release. Versions follow [semver](https://semver.org)
 pre-1.0 conventions: minor bumps may include breaking input/behavior changes
 (called out explicitly), patch bumps are docs / build / fixes only.
 
+## v0.60.0 (2026-12-12)
+
+- Behavior change: the failure issue report now quotes Claude's answer from the last fix attempt, so the issue shows why the repair failed without opening the run log. A code block holds the answer, so mentions, links and HTML in it do not render. The report cuts answers longer than 4,000 characters. The first line of the report is unchanged, so a recovered run still closes the issue. Callers need no changes.
+
 ## v0.59.0 (2026-11-27)
 
 - Add `pin_images` to `clawhub-publish.yml`. On a tag publish it rewrites bare and `:latest` references to the listed Docker Hub images in the published skill files to `image:TAG@sha256:...`, so ClawHub's scanners and installers see an exact image instead of a mutable one. The repository keeps its references. The default `[]` changes nothing for existing callers.
