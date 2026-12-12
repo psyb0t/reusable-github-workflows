@@ -67,6 +67,9 @@ run "${dir}" 'The spec URL returns HTTP 403. @someone <b>x</b>' || fail "comment
 grep -qx '```text' "${dir}/body" || fail "fix answer should open a text code block"
 grep -qF 'The spec URL returns HTTP 403. @someone <b>x</b>' "${dir}/body" || fail "fix answer missing"
 grep -q 'Job results: regen=failure, commit=skipped.' "${dir}/body" || fail "job results missing"
+if grep -qE 'I need to|Nothing was pushed' "${dir}/body"; then
+	fail "report should hold only the run link, job results and fix answer"
+fi
 
 # The first line still parses in the recovery script's format.
 first_line_run="$(head -n1 "${dir}/body" | sed -n "s#^Regeneration or validation failed in this run: ${PREFIX}##p")"

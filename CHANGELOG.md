@@ -4,6 +4,10 @@ All notable changes per release. Versions follow [semver](https://semver.org)
 pre-1.0 conventions: minor bumps may include breaking input/behavior changes
 (called out explicitly), patch bumps are docs / build / fixes only.
 
+## v0.60.1 (2026-12-12)
+
+- The failure issue report drops its closing to-do sentence about reading the run log and fixing the cause. The report now holds the run link, the job results and the last fix answer. Callers need no changes.
+
 ## v0.60.0 (2026-12-12)
 
 - Behavior change: the failure issue report now quotes Claude's answer from the last fix attempt, so the issue shows why the repair failed without opening the run log. A code block holds the answer, so mentions, links and HTML in it do not render. The report cuts answers longer than 4,000 characters. The first line of the report is unchanged, so a recovered run still closes the issue. Callers need no changes.

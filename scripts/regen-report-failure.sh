@@ -82,7 +82,6 @@ report_body() {
 	printf '%s%s\n\nJob results: regen=%s, commit=%s.\n' \
 		"${FAILURE_PREFIX}" "${RUN_URL}" "${REGEN_RESULT}" "${COMMIT_RESULT}"
 	fix_section
-	printf '\nNothing was pushed by the failed job. I need to read the run log, fix the cause without suppressing checks or substituting unofficial sources, and close this issue once validation passes again.\n'
 }
 
 main() {
